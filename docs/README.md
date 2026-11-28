@@ -2,7 +2,7 @@
 
 The CakePHP standard contains 157 sniffs
 
-CakePHP (19 sniffs)
+CakePHP (20 sniffs)
 -------------------
 - CakePHP.Classes.ReturnTypeHint
 - CakePHP.Commenting.DocBlockAlignment
@@ -16,6 +16,7 @@ CakePHP (19 sniffs)
 - CakePHP.NamingConventions.ValidEnumName
 - CakePHP.NamingConventions.ValidFunctionName
 - CakePHP.NamingConventions.ValidTraitName
+- CakePHP.Operators.OperatorSpacing
 - CakePHP.PHP.DisallowShortOpenTag
 - CakePHP.PHP.SingleQuote
 - CakePHP.WhiteSpace.EmptyLines
@@ -75,7 +76,7 @@ PSR2 (9 sniffs)
 - PSR2.Methods.FunctionClosingBrace
 - PSR2.Methods.MethodDeclaration
 
-PSR12 (17 sniffs)
+PSR12 (16 sniffs)
 -----------------
 - PSR12.Classes.AnonClassDeclaration
 - PSR12.Classes.ClassInstantiation
@@ -91,7 +92,6 @@ PSR12 (17 sniffs)
 - PSR12.Functions.ReturnTypeDeclaration
 - PSR12.Keywords.ShortFormTypeKeywords
 - PSR12.Namespaces.CompoundNamespaceDepth
-- PSR12.Operators.OperatorSpacing
 - PSR12.Properties.ConstantVisibility
 - PSR12.Traits.UseDeclaration
 
