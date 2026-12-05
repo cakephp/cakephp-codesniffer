@@ -243,8 +243,11 @@ class TypeHintSniff implements Sniff
             } elseif ($type instanceof ArrayShapeNode) {
                 $sortName = 'array';
             } elseif ($type instanceof GenericTypeNode) {
-                if (in_array($type->type->name, $shouldSort)) {
-                    $sortName = $type->type->name;
+                $genericName = $type->type instanceof IdentifierTypeNode
+                    ? $type->type->name
+                    : $type->type->toString();
+                if (in_array($genericName, $shouldSort, true)) {
+                    $sortName = $genericName;
                 }
             }
 
