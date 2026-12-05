@@ -16,6 +16,11 @@
         <exclude name="PSR12.Files.FileHeader.SpacingAfterDocblockBlock"/>
         <exclude name="PSR12.Files.FileHeader.IncorrectOrder"/>
         <!--
+        We use our own CakePHP.Operators.OperatorSpacing sniff which ignores union/intersection
+        type separators in catch statements.
+        -->
+        <exclude name="PSR12.Operators.OperatorSpacing"/>
+        <!--
         We use our own CakePHP.NamingConventions.ValidFunctionName sniff which allows
         Entity accessor/mutator pattern (_getField, _setField) while enforcing PSR naming elsewhere.
         -->
