@@ -123,7 +123,7 @@ class FunctionSpacingSniff implements Sniff
     }
 
     /**
-     * Asserts newline at the beginning, including the doc block.
+     * Asserts newline at the beginning, including leading comments.
      *
      * @param \PHP_CodeSniffer\Files\File $phpCsFile File
      * @param int $stackPointer Stack pointer
@@ -153,6 +153,20 @@ class FunctionSpacingSniff implements Sniff
         }
 
         $prevContentIndex = $phpCsFile->findPrevious(T_WHITESPACE, $firstTokenInLineIndex - 1, null, true);
+        while (
+            $prevContentIndex !== false &&
+            $tokens[$prevContentIndex]['code'] === T_COMMENT &&
+            $tokens[$prevContentIndex]['line'] === $tokens[$firstTokenInLineIndex]['line'] - 1
+        ) {
+            $beforeComment = $phpCsFile->findPrevious(T_WHITESPACE, $prevContentIndex - 1, null, true);
+            if ($beforeComment === false || $tokens[$beforeComment]['line'] === $tokens[$prevContentIndex]['line']) {
+                break;
+            }
+
+            $firstTokenInLineIndex = $prevContentIndex;
+            $prevContentIndex = $beforeComment;
+        }
+
         if (!$prevContentIndex) {
             return;
         }
