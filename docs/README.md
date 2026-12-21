@@ -1,6 +1,6 @@
 # CakePHP ruleset
 
-The CakePHP standard contains 156 sniffs
+The CakePHP standard contains 160 sniffs
 
 CakePHP (19 sniffs)
 -------------------
@@ -94,13 +94,16 @@ PSR12 (16 sniffs)
 - PSR12.Properties.ConstantVisibility
 - PSR12.Traits.UseDeclaration
 
-SlevomatCodingStandard (54 sniffs)
+SlevomatCodingStandard (58 sniffs)
 ----------------------------------
 - SlevomatCodingStandard.Arrays.TrailingArrayComma
 - SlevomatCodingStandard.Attributes.AttributeAndTargetSpacing
+- SlevomatCodingStandard.Attributes.DisallowMultipleAttributesPerLine
 - SlevomatCodingStandard.Attributes.RequireAttributeAfterDocComment
 - SlevomatCodingStandard.Classes.BackedEnumTypeSpacing
 - SlevomatCodingStandard.Classes.ClassConstantVisibility
+- SlevomatCodingStandard.Classes.ClassKeywordOrder
+- SlevomatCodingStandard.Classes.DisallowMultiConstantDefinition
 - SlevomatCodingStandard.Classes.EmptyLinesAroundClassBraces
 - SlevomatCodingStandard.Classes.ModernClassNameReference
 - SlevomatCodingStandard.Classes.PropertyDeclaration
@@ -111,6 +114,7 @@ SlevomatCodingStandard (54 sniffs)
 - SlevomatCodingStandard.Commenting.InlineDocCommentDeclaration
 - SlevomatCodingStandard.ControlStructures.AssignmentInCondition
 - SlevomatCodingStandard.ControlStructures.DisallowContinueWithoutIntegerOperandInSwitch
+- SlevomatCodingStandard.ControlStructures.DisallowTrailingMultiLineTernaryOperator
 - SlevomatCodingStandard.ControlStructures.DisallowYodaComparison
 - SlevomatCodingStandard.ControlStructures.LanguageConstructWithParentheses
 - SlevomatCodingStandard.ControlStructures.NewWithParentheses
