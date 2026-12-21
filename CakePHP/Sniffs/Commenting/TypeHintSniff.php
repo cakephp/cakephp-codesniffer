@@ -90,8 +90,8 @@ class TypeHintSniff implements Sniff
 
         foreach ($tokens[$stackPtr]['comment_tags'] as $tag) {
             if (
-                $tokens[$tag + 2]['code'] !== T_DOC_COMMENT_STRING ||
-                !in_array($tokens[$tag]['content'], self::$typeHintTags, true)
+                $tokens[$tag + 2]['code'] !== T_DOC_COMMENT_STRING
+                || !in_array($tokens[$tag]['content'], self::$typeHintTags, true)
             ) {
                 continue;
             }
@@ -243,8 +243,11 @@ class TypeHintSniff implements Sniff
             } elseif ($type instanceof ArrayShapeNode) {
                 $sortName = 'array';
             } elseif ($type instanceof GenericTypeNode) {
-                if (in_array($type->type->name, $shouldSort)) {
-                    $sortName = $type->type->name;
+                $genericName = $type->type instanceof IdentifierTypeNode
+                    ? $type->type->name
+                    : $type->type->toString();
+                if (in_array($genericName, $shouldSort, true)) {
+                    $sortName = $genericName;
                 }
             }
 
