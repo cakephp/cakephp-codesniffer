@@ -69,9 +69,6 @@
     <rule ref="Generic.WhiteSpace.LanguageConstructSpacing"/>
 
     <!-- Relax CakePHP rules -->
-    <rule ref="CakePHP.Commenting.FunctionComment">
-        <exclude-pattern>*/tests/*</exclude-pattern>
-    </rule>
     <rule ref="CakePHP.Commenting.TypeHint">
         <exclude-pattern>*/tests/*</exclude-pattern>
     </rule>

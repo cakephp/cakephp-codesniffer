@@ -1,12 +1,11 @@
 # CakePHP ruleset
 
-The CakePHP standard contains 157 sniffs
+The CakePHP standard contains 156 sniffs
 
-CakePHP (20 sniffs)
+CakePHP (19 sniffs)
 -------------------
 - CakePHP.Classes.ReturnTypeHint
 - CakePHP.Commenting.DocBlockAlignment
-- CakePHP.Commenting.FunctionComment
 - CakePHP.Commenting.InheritDoc
 - CakePHP.Commenting.TypeHint
 - CakePHP.ControlStructures.ControlStructures
