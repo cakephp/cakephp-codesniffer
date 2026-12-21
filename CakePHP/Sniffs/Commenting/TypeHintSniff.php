@@ -90,8 +90,8 @@ class TypeHintSniff implements Sniff
 
         foreach ($tokens[$stackPtr]['comment_tags'] as $tag) {
             if (
-                $tokens[$tag + 2]['code'] !== T_DOC_COMMENT_STRING ||
-                !in_array($tokens[$tag]['content'], self::$typeHintTags, true)
+                $tokens[$tag + 2]['code'] !== T_DOC_COMMENT_STRING
+                || !in_array($tokens[$tag]['content'], self::$typeHintTags, true)
             ) {
                 continue;
             }
