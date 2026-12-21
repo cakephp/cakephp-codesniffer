@@ -100,16 +100,16 @@ class OperatorSpacingSniff extends SquizOperatorSpacingSniff
 
         // Skip short ternary.
         if (
-            $tokens[$stackPtr]['code'] === T_INLINE_ELSE &&
-            $tokens[$stackPtr - 1]['code'] === T_INLINE_THEN
+            $tokens[$stackPtr]['code'] === T_INLINE_ELSE
+            && $tokens[$stackPtr - 1]['code'] === T_INLINE_THEN
         ) {
             $checkBefore = false;
         }
 
         // Skip operator with comment on previous line.
         if (
-            $tokens[$stackPtr - 1]['code'] === T_COMMENT &&
-            $tokens[$stackPtr - 1]['line'] < $tokens[$stackPtr]['line']
+            $tokens[$stackPtr - 1]['code'] === T_COMMENT
+            && $tokens[$stackPtr - 1]['line'] < $tokens[$stackPtr]['line']
         ) {
             $checkBefore = false;
         }
@@ -117,8 +117,8 @@ class OperatorSpacingSniff extends SquizOperatorSpacingSniff
         if (isset($tokens[$stackPtr + 1]) === true) {
             // Skip short ternary.
             if (
-                $tokens[$stackPtr]['code'] === T_INLINE_THEN &&
-                $tokens[$stackPtr + 1]['code'] === T_INLINE_ELSE
+                $tokens[$stackPtr]['code'] === T_INLINE_THEN
+                && $tokens[$stackPtr + 1]['code'] === T_INLINE_ELSE
             ) {
                 $checkAfter = false;
             }
@@ -161,8 +161,8 @@ class OperatorSpacingSniff extends SquizOperatorSpacingSniff
 
         // Allow a newline instead of no space.
         if (
-            $tokens[$stackPtr - 1]['code'] === T_WHITESPACE &&
-            $tokens[$stackPtr - 1]['line'] === $tokens[$stackPtr]['line']
+            $tokens[$stackPtr - 1]['code'] === T_WHITESPACE
+            && $tokens[$stackPtr - 1]['line'] === $tokens[$stackPtr]['line']
         ) {
             $error = 'Expected 0 spaces before "%s"; %s found';
             $data = [
@@ -178,8 +178,8 @@ class OperatorSpacingSniff extends SquizOperatorSpacingSniff
         if (isset($tokens[$stackPtr + 1]) === true) {
             // Allow a newline instead of no space.
             if (
-                $tokens[$stackPtr + 1]['code'] === T_WHITESPACE &&
-                $tokens[$stackPtr + 1]['line'] === $tokens[$stackPtr]['line']
+                $tokens[$stackPtr + 1]['code'] === T_WHITESPACE
+                && $tokens[$stackPtr + 1]['line'] === $tokens[$stackPtr]['line']
             ) {
                 $error = 'Expected 0 spaces after "%s"; %s found';
                 $data = [
@@ -210,8 +210,8 @@ class OperatorSpacingSniff extends SquizOperatorSpacingSniff
         $tokens = $phpcsFile->getTokens();
 
         if (
-            $tokens[$stackPtr]['code'] !== T_BITWISE_OR &&
-            $tokens[$stackPtr]['code'] !== T_BITWISE_AND
+            $tokens[$stackPtr]['code'] !== T_BITWISE_OR
+            && $tokens[$stackPtr]['code'] !== T_BITWISE_AND
         ) {
             return false;
         }
