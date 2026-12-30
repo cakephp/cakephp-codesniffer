@@ -21,7 +21,7 @@
         "php": ">=8.4",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.1.2",
         "phpstan/phpdoc-parser": "^2.4",
-        "slevomat/coding-standard": "^8.23",
+        "slevomat/coding-standard": "^8.26",
         "squizlabs/php_codesniffer": "^4.0.2"
     },
     "require-dev": {
